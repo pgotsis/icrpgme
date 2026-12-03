@@ -13,7 +13,7 @@
   "readme": "https://github.com/ClipplerBlood/icrpgme/blob/master/README.md",
   "bugs": "https://github.com/ClipplerBlood/icrpgme/issues",
   "changelog": "https://github.com/ClipplerBlood/icrpgme/blob/master/CHANGELOG.md",
-  "version": "1.6.2",
+  "version": "1.7.0",
   "compatibility": {
     "minimum": "14.370",
     "verified": "14.370"
@@ -76,7 +76,7 @@
   },
   "socket": false,
   "manifest": "https://github.com/pgotsis/icrpgme/releases/latest/download/system.json",
-  "download": "https://github.com/pgotsis/icrpgme/releases/download/v1.6.2/system.zip",
+  "download": "https://github.com/pgotsis/icrpgme/releases/download/v1.7.0/system.zip",
   "background": "systems/icrpgme/assets/world-bg.png",
   "initiative": "1d20",
   "grid": {
