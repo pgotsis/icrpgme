@@ -49,7 +49,8 @@ export class ICRPGCombat extends Combat {
 
     // Update the document, passing data through a hook first
     const updateData = { round, turn: next };
-    const updateOptions = { advanceTime: CONFIG.time.turnTime, direction: 1 };
+    const advanceTime = this.getTimeDelta(this.round, this.turn, round, next);
+    const updateOptions = { direction: 1, worldTime: { delta: advanceTime } };
     Hooks.callAll('combatTurn', this, updateData, updateOptions);
     return this.update(updateData, updateOptions);
   }
@@ -141,7 +142,7 @@ export class ICRPGCombat extends Combat {
 
     const _initRoll = async (c, index) => {
       const r = new Roll('1d20', { name: 'initiative' });
-      await r.roll({ async: true });
+      await r.evaluate();
       await postRollMessage(c?.actor, r);
 
       if (r.total <= maxRoll) return;
@@ -188,7 +189,10 @@ export class ICRPGCombat extends Combat {
     // Create the token at the center of the window (snapped)
     const [x, y] = [window.innerWidth / 2, window.innerHeight / 2];
     const t = canvas.stage.worldTransform;
-    const data = canvas.grid.getSnappedPosition((x - t.tx) / canvas.stage.scale.x, (y - t.ty) / canvas.stage.scale.y);
+    const data = canvas.grid.getSnappedPoint({
+      x: (x - t.tx) / canvas.stage.scale.x,
+      y: (y - t.ty) / canvas.stage.scale.y,
+    }, { mode: CONST.GRID_SNAPPING_MODES.TOP_LEFT_CORNER });
     const td = await actor.getTokenDocument(data);
 
     const scene = this.scene ?? game.scenes.viewed;

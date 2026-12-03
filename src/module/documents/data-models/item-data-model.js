@@ -1,6 +1,6 @@
 import * as f from './data-model.js';
 
-export class ICRPGItemBaseDataModel extends foundry.abstract.DataModel {
+export class ICRPGItemBaseDataModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       description: f.string(),

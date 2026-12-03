@@ -11,7 +11,7 @@ export class ICRPGRollMessage extends ChatMessage {
 }
 
 Roll.prototype.render = async function ({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false } = {}) {
-  if (!this._evaluated) await this.evaluate({ async: true });
+  if (!this._evaluated) await this.evaluate();
   const chatData = {
     formula: isPrivate ? '???' : this._formula,
     flavor: isPrivate ? null : flavor,

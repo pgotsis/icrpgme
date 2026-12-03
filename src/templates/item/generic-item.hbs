@@ -40,11 +40,10 @@
           <input type="text" name="name" value="{{item.name}}" style="margin-left: 4px">
           <select name="system.partType" class="transparent-input ff-header fs-18" style="color: #5c5c5c">
             {{#select system.partType}}
-              <option value="core">{{localize "ICRPG.hardSuit.core"}}</option>
-              <option value="leftArm">{{localize "ICRPG.hardSuit.leftArm"}}</option>
-              <option value="rightArm">{{localize "ICRPG.hardSuit.rightArm"}}</option>
-              <option value="legs">{{localize "ICRPG.hardSuit.legs"}}</option>
-            {{/select}}
+              <option value="core" {{#if (eq system.partType "core")}}selected{{/if}}>{{localize "ICRPG.hardSuit.core"}}</option>
+              <option value="leftArm" {{#if (eq system.partType "leftArm")}}selected{{/if}}>{{localize "ICRPG.hardSuit.leftArm"}}</option>
+              <option value="rightArm" {{#if (eq system.partType "rightArm")}}selected{{/if}}>{{localize "ICRPG.hardSuit.rightArm"}}</option>
+              <option value="legs" {{#if (eq system.partType "legs")}}selected{{/if}}>{{localize "ICRPG.hardSuit.legs"}}</option>
           </select>
         </div>
       </div>

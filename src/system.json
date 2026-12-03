@@ -8,15 +8,15 @@
       "discord": "ClipplerBlood#8146"
     }
   ],
-  "url": "This is auto replaced",
+  "url": "https://github.com/pgotsis/icrpgme",
   "license": "https://github.com/ClipplerBlood/icrpgme/blob/master/LICENSE",
   "readme": "https://github.com/ClipplerBlood/icrpgme/blob/master/README.md",
   "bugs": "https://github.com/ClipplerBlood/icrpgme/issues",
   "changelog": "https://github.com/ClipplerBlood/icrpgme/blob/master/CHANGELOG.md",
-  "version": "This is auto replaced",
+  "version": "1.6.2",
   "compatibility": {
-    "minimum": "13",
-    "verified": "13"
+    "minimum": "14.370",
+    "verified": "14.370"
   },
   "scripts": [],
   "esmodules": [
@@ -30,14 +30,14 @@
       "name": "icrpg-macros",
       "label": "ICRPG Macros",
       "system": "icrpgme",
-      "path": "packs/icrpg-macros.db",
+      "path": "packs/icrpg-macros",
       "type": "Macro"
     },
     {
       "name": "icrpg-guide",
       "label": "ICRPG Guide",
       "system": "icrpgme",
-      "path": "packs/icrpg-guide.db",
+      "path": "packs/icrpg-guide",
       "type": "JournalEntry"
     }
   ],
@@ -75,8 +75,8 @@
     "conflicts": []
   },
   "socket": false,
-  "manifest": "This is auto replaced",
-  "download": "This is auto replaced",
+  "manifest": "https://github.com/pgotsis/icrpgme/releases/latest/download/system.json",
+  "download": "https://github.com/pgotsis/icrpgme/releases/download/v1.6.2/system.zip",
   "background": "systems/icrpgme/assets/world-bg.png",
   "initiative": "1d20",
   "grid": {
@@ -95,6 +95,22 @@
     }
   },
   "documentTypes": {
+    "Actor": {
+      "character": {},
+      "monster": {},
+      "obstacle": {},
+      "vehicle": {},
+      "hardSuit": {}
+    },
+    "Item": {
+      "loot": {},
+      "ability": {},
+      "power": {},
+      "augment": {},
+      "spell": {},
+      "part": {},
+      "property": {}
+    },
     "JournalEntryPage": {
       "encounter": {}
     }

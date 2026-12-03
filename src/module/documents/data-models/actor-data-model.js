@@ -4,7 +4,7 @@ import { i18n } from '../../utils/utils.js';
 const initialNote = () =>
   `<h1><span style="font-family: FlatBread, Modesto Condensed, sans-serif">${i18n('ICRPG.tabs.notes')}</span></h1>`;
 
-export class ICRPGCharacterDataModel extends foundry.abstract.DataModel {
+export class ICRPGCharacterDataModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       type: f.string(),
@@ -63,7 +63,7 @@ export class ICRPGCharacterDataModel extends foundry.abstract.DataModel {
   }
 }
 
-export class ICRPGMonsterDataModel extends foundry.abstract.DataModel {
+export class ICRPGMonsterDataModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       // Attributes / efforts are plain numbers instead of mods.
@@ -113,7 +113,7 @@ export class ICRPGMonsterDataModel extends foundry.abstract.DataModel {
   }
 }
 
-export class ICRPGObstacleDataModel extends foundry.abstract.DataModel {
+export class ICRPGObstacleDataModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       description: f.string(),
@@ -127,7 +127,7 @@ export class ICRPGObstacleDataModel extends foundry.abstract.DataModel {
   }
 }
 
-export class ICRPGVehicleDataModel extends foundry.abstract.DataModel {
+export class ICRPGVehicleDataModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       description: f.string(),
@@ -159,7 +159,7 @@ export class ICRPGVehicleDataModel extends foundry.abstract.DataModel {
   }
 }
 
-export class ICRPGHardSuitDataModel extends foundry.abstract.DataModel {
+export class ICRPGHardSuitDataModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       pilotId: f.string(),

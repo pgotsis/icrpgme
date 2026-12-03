@@ -32,17 +32,16 @@ import EncounterEntryPage from './applications/journal/journal-encounter-page.js
 import ICRPGJournalEntrySheet from './applications/journal/journal-entry.js';
 import ICRPGJournalEncounterDataModel from './documents/data-models/journal-encounter-data-model.js';
 
-const { Actors, Items } = foundry.documents.collections;
-const { ActorSheet } = foundry.appv1.sheets;
+const { DocumentSheetConfig } = foundry.applications.apps;
 const registerItemSheet = (types, SheetClass) =>
-  Items.registerSheet('icrpgme', SheetClass, {
+  DocumentSheetConfig.registerSheet(ICRPGItem, 'icrpgme', SheetClass, {
     makeDefault: true,
     types,
     label: 'icrpgme.ICRPGSheetV2',
   });
 
 const registerActorSheet = (types, SheetClass) =>
-  Actors.registerSheet('icrpgme', SheetClass, {
+  DocumentSheetConfig.registerSheet(ICRPGActor, 'icrpgme', SheetClass, {
     makeDefault: true,
     types,
     label: 'icrpgme.ICRPGSheetV2',
@@ -55,8 +54,7 @@ export function registerSystem() {
   CONFIG.Actor.dataModels['obstacle'] = ICRPGObstacleDataModel;
   CONFIG.Actor.dataModels['vehicle'] = ICRPGVehicleDataModel;
   CONFIG.Actor.dataModels['hardSuit'] = ICRPGHardSuitDataModel;
-  Actors.unregisterSheet('core', ActorSheet);
-  Actors.registerSheet('icrpgme', ICRPGActorSheet, { makeDefault: true });
+  DocumentSheetConfig.registerSheet(ICRPGActor, 'icrpgme', ICRPGActorSheet, { makeDefault: true });
   registerActorSheet(['character'], ICRPGCharacterSheet);
   registerActorSheet(['monster'], ICRPGMonsterSheet);
   registerActorSheet(['vehicle'], ICRPGVehicleSheet);
@@ -71,8 +69,7 @@ export function registerSystem() {
   CONFIG.Item.dataModels['spell'] = ICRPGItemSpellDataModel;
   CONFIG.Item.dataModels['property'] = ICRPGPropertyDataModel;
   CONFIG.Item.dataModels['part'] = ICRPGPartDataModel;
-  Items.unregisterSheet('core', ActorSheet);
-  Items.registerSheet('icrpgme', ICRPGItemSheet, { makeDefault: true });
+  DocumentSheetConfig.registerSheet(ICRPGItem, 'icrpgme', ICRPGItemSheet, { makeDefault: true });
   CONFIG.Item.documentClass = ICRPGItem;
 
   registerItemSheet(['loot', 'ability', 'augment'], ICRPGItemSheetV2);
@@ -91,14 +88,14 @@ export function registerSystem() {
 
   // Journal
   CONFIG.JournalEntryPage.dataModels['encounter'] = ICRPGJournalEncounterDataModel;
-  foundry.applications.apps.DocumentSheetConfig.registerSheet(
+  DocumentSheetConfig.registerSheet(
     foundry.documents.JournalEntryPage,
     'icrpgme',
     EncounterEntryPage,
     { types: [`encounter`], makeDefault: true, label: 'ICRPGME.encounter' },
   );
 
-  foundry.applications.apps.DocumentSheetConfig.registerSheet(
+  DocumentSheetConfig.registerSheet(
     foundry.documents.JournalEntry,
     'icrpgme',
     ICRPGJournalEntrySheet,
